@@ -1,0 +1,466 @@
+name: 'Manajemen Lowongan (Vacancy)'
+description: |-
+
+  API untuk mengatur data lowongan pekerjaan.
+  Hanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/vacancies
+    metadata:
+      custom: []
+      groupName: 'Manajemen Lowongan (Vacancy)'
+      groupDescription: |-
+
+        API untuk mengatur data lowongan pekerjaan.
+        Hanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Lihat Daftar Lowongan'
+      description: |-
+        Menampilkan daftar lowongan.
+        - Jika **Freelancer**: Hanya melihat lowongan yang statusnya 'published'.
+        - Jika **Perusahaan**: Melihat semua lowongan milik sendiri (draft, published, closed).
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+          "status": "success",
+          "message": "Daftar lowongan tersedia",
+          "data": [
+          {
+          "id": 1,
+          "vacancy_code": "VACANCY20231001",
+          "judul": "Senior Laravel Developer",
+          "status": "published",
+          "perusahaan": {
+          "id": 5,
+          "name": "PT Berlian",
+          "email": "hrd@berlian.com"
+          }
+          }
+          ]
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/vacancies/{code}'
+    metadata:
+      custom: []
+      groupName: 'Manajemen Lowongan (Vacancy)'
+      groupDescription: |-
+
+        API untuk mengatur data lowongan pekerjaan.
+        Hanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Lihat Detail Lowongan'
+      description: |-
+        Mengambil detail satu lowongan berdasarkan kode unik.
+        Lowongan status 'draft' hanya bisa dilihat oleh pemiliknya.
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      code:
+        custom: []
+        name: code
+        description: 'Kode unik lowongan.'
+        required: true
+        example: VACANCY20231001
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      code: VACANCY20231001
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+          "status": "success",
+          "data": {
+          "id": 1,
+          "vacancy_code": "VACANCY20231001",
+          "judul": "Senior Laravel Developer",
+          "deskripsi": "Job deskripsi lengkap...",
+          "requirement": "PHP, MySQL",
+          "status": "published",
+          "perusahaan": {
+          "id": 5,
+          "name": "PT Berlian"
+          }
+          }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/vacancies
+    metadata:
+      custom: []
+      groupName: 'Manajemen Lowongan (Vacancy)'
+      groupDescription: |-
+
+        API untuk mengatur data lowongan pekerjaan.
+        Hanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Buat Lowongan Baru'
+      description: |-
+        Endpoint ini digunakan oleh perusahaan untuk memposting lowongan baru.
+        Kode lowongan akan digenerate otomatis oleh sistem.
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      judul:
+        custom: []
+        name: judul
+        description: 'Judul pekerjaan.'
+        required: true
+        example: 'Senior Laravel Developer'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      deskripsi:
+        custom: []
+        name: deskripsi
+        description: 'Penjelasan detail pekerjaan.'
+        required: true
+        example: 'Mampu membangun REST API.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      requirement:
+        custom: []
+        name: requirement
+        description: 'Syarat keahlian.'
+        required: true
+        example: 'PHP 8, MySQL.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'Status awal lowongan (draft/published).'
+        required: false
+        example: published
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      judul: 'Senior Laravel Developer'
+      deskripsi: 'Mampu membangun REST API.'
+      requirement: 'PHP 8, MySQL.'
+      status: published
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: |-
+          {
+          "status": "success",
+          "message": "Lowongan berhasil dibuat",
+          "data": {
+          "id": 1,
+          "vacancy_code": "VACANCY20231001",
+          "judul": "Senior Laravel Developer",
+          "status": "published"
+          }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/vacancies/{code}'
+    metadata:
+      custom: []
+      groupName: 'Manajemen Lowongan (Vacancy)'
+      groupDescription: |-
+
+        API untuk mengatur data lowongan pekerjaan.
+        Hanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update Lowongan'
+      description: |-
+        Mengubah data lowongan yang sudah ada.
+        **Syarat:** Hanya bisa dilakukan oleh pemilik lowongan DAN status lowongan masih **'draft'**.
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      code:
+        custom: []
+        name: code
+        description: 'Kode unik lowongan.'
+        required: true
+        example: VACANCY20231001
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      code: VACANCY20231001
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      judul:
+        custom: []
+        name: judul
+        description: 'Judul pekerjaan.'
+        required: true
+        example: 'Senior Backend Developer (Updated)'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      deskripsi:
+        custom: []
+        name: deskripsi
+        description: 'Deskripsi pekerjaan.'
+        required: true
+        example: 'Update deskripsi baru.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      requirement:
+        custom: []
+        name: requirement
+        description: 'Syarat keahlian.'
+        required: true
+        example: 'PHP 8.1, AWS.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'Status lowongan (draft/published).'
+        required: false
+        example: published
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      judul: 'Senior Backend Developer (Updated)'
+      deskripsi: 'Update deskripsi baru.'
+      requirement: 'PHP 8.1, AWS.'
+      status: published
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+          "status": "success",
+          "message": "Lowongan berhasil diperbarui",
+          "data": {
+          "vacancy_code": "VACANCY20231001",
+          "judul": "Senior Backend Developer (Updated)",
+          "status": "published"
+          }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/vacancies/{code}'
+    metadata:
+      custom: []
+      groupName: 'Manajemen Lowongan (Vacancy)'
+      groupDescription: |-
+
+        API untuk mengatur data lowongan pekerjaan.
+        Hanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Hapus Lowongan'
+      description: |-
+        Menghapus lowongan secara permanen.
+        **Syarat:** Hanya bisa dilakukan oleh pemilik lowongan DAN status lowongan masih **'draft'**.
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      code:
+        custom: []
+        name: code
+        description: 'Kode unik lowongan.'
+        required: true
+        example: VACANCY20231001
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      code: VACANCY20231001
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+          "status": "success",
+          "message": "Lowongan berhasil dihapus permanen."
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/vacancies/close/{code}'
+    metadata:
+      custom: []
+      groupName: 'Manajemen Lowongan (Vacancy)'
+      groupDescription: |-
+
+        API untuk mengatur data lowongan pekerjaan.
+        Hanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Tutup Lowongan (Close)'
+      description: |-
+        Mengubah status lowongan menjadi 'closed'.
+        Freelancer tidak akan bisa melamar pada lowongan yang sudah ditutup.
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      code:
+        custom: []
+        name: code
+        description: 'Kode unik lowongan.'
+        required: true
+        example: VACANCY20231001
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      code: VACANCY20231001
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+          "status": "success",
+          "message": "Lowongan berhasil ditutup. Pelamar tidak bisa mengirim lamaran baru.",
+          "data": {
+          "vacancy_code": "VACANCY20231001",
+          "status": "closed"
+          }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null

@@ -1,0 +1,238 @@
+name: Autentikasi
+description: |-
+
+  API untuk registrasi, login, dan manajemen sesi pengguna.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/register
+    metadata:
+      custom: []
+      groupName: Autentikasi
+      groupDescription: |-
+
+        API untuk registrasi, login, dan manajemen sesi pengguna.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Register User Baru'
+      description: |-
+        Mendaftarkan pengguna baru ke dalam sistem.
+        User wajib memilih role antara **'perusahaan'** atau **'freelancer'**.
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Nama lengkap pengguna.'
+        required: true
+        example: 'PT Berlian Sejahtera'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Alamat email unik.'
+        required: true
+        example: hrd@berlian.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'Password minimal 8 karakter.'
+        required: true
+        example: password123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      role:
+        custom: []
+        name: role
+        description: 'Peran pengguna (perusahaan/freelancer).'
+        required: true
+        example: perusahaan
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: 'PT Berlian Sejahtera'
+      email: hrd@berlian.com
+      password: password123
+      role: perusahaan
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: |-
+          {
+          "status": "success",
+          "message": "Registrasi berhasil",
+          "data": {
+          "name": "PT Berlian Sejahtera",
+          "email": "hrd@berlian.com",
+          "updated_at": "2023-11-01T10:00:00.000000Z",
+          "created_at": "2023-11-01T10:00:00.000000Z",
+          "id": 1
+          },
+          "role": "perusahaan",
+          "access_token": "1|AbCdEfGhIjKlMnOpQrStUvWxYz123456",
+          "token_type": "Bearer"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/login
+    metadata:
+      custom: []
+      groupName: Autentikasi
+      groupDescription: |-
+
+        API untuk registrasi, login, dan manajemen sesi pengguna.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Login User'
+      description: |-
+        Masuk ke sistem menggunakan email dan password untuk mendapatkan **Access Token**.
+        Token ini digunakan untuk mengakses endpoint yang dilindungi (Bearer Token).
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      email:
+        custom: []
+        name: email
+        description: 'Email yang terdaftar.'
+        required: true
+        example: hrd@berlian.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'Password akun.'
+        required: true
+        example: password123
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      email: hrd@berlian.com
+      password: password123
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+          "status": "success",
+          "message": "Login berhasil",
+          "access_token": "2|AbCdEfGhIjKlMnOpQrStUvWxYz123456",
+          "token_type": "Bearer",
+          "user": {
+          "id": 1,
+          "name": "PT Berlian",
+          "email": "hrd@berlian.com",
+          "role": "perusahaan"
+          }
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 401
+        content: |-
+          {
+          "status": "error",
+          "message": "Login gagal, email atau password salah."
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/logout
+    metadata:
+      custom: []
+      groupName: Autentikasi
+      groupDescription: |-
+
+        API untuk registrasi, login, dan manajemen sesi pengguna.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Logout User'
+      description: 'Keluar dari sistem dan menghapus token sesi yang sedang aktif.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+          "status": "success",
+          "message": "Logout berhasil"
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null

@@ -1,0 +1,839 @@
+openapi: 3.0.3
+info:
+  title: 'vacancyApp API Documentation'
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: 'http://127.0.0.1:8000'
+tags:
+  -
+    name: Autentikasi
+    description: "\nAPI untuk registrasi, login, dan manajemen sesi pengguna."
+  -
+    name: Endpoints
+    description: ''
+  -
+    name: 'Manajemen Lamaran'
+    description: "\nAPI untuk mengatur proses pelamaran kerja."
+  -
+    name: 'Manajemen Lowongan (Vacancy)'
+    description: "\nAPI untuk mengatur data lowongan pekerjaan.\nHanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close."
+paths:
+  /api/register:
+    post:
+      summary: 'Register User Baru'
+      operationId: registerUserBaru
+      description: "Mendaftarkan pengguna baru ke dalam sistem.\nUser wajib memilih role antara **'perusahaan'** atau **'freelancer'**."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Registrasi berhasil'
+                  data:
+                    name: 'PT Berlian Sejahtera'
+                    email: hrd@berlian.com
+                    updated_at: '2023-11-01T10:00:00.000000Z'
+                    created_at: '2023-11-01T10:00:00.000000Z'
+                    id: 1
+                  role: perusahaan
+                  access_token: 1|AbCdEfGhIjKlMnOpQrStUvWxYz123456
+                  token_type: Bearer
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Registrasi berhasil'
+                  data:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        example: 'PT Berlian Sejahtera'
+                      email:
+                        type: string
+                        example: hrd@berlian.com
+                      updated_at:
+                        type: string
+                        example: '2023-11-01T10:00:00.000000Z'
+                      created_at:
+                        type: string
+                        example: '2023-11-01T10:00:00.000000Z'
+                      id:
+                        type: integer
+                        example: 1
+                  role:
+                    type: string
+                    example: perusahaan
+                  access_token:
+                    type: string
+                    example: 1|AbCdEfGhIjKlMnOpQrStUvWxYz123456
+                  token_type:
+                    type: string
+                    example: Bearer
+      tags:
+        - Autentikasi
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Nama lengkap pengguna.'
+                  example: 'PT Berlian Sejahtera'
+                email:
+                  type: string
+                  description: 'Alamat email unik.'
+                  example: hrd@berlian.com
+                password:
+                  type: string
+                  description: 'Password minimal 8 karakter.'
+                  example: password123
+                role:
+                  type: string
+                  description: 'Peran pengguna (perusahaan/freelancer).'
+                  example: perusahaan
+              required:
+                - name
+                - email
+                - password
+                - role
+      security: []
+  /api/login:
+    post:
+      summary: 'Login User'
+      operationId: loginUser
+      description: "Masuk ke sistem menggunakan email dan password untuk mendapatkan **Access Token**.\nToken ini digunakan untuk mengakses endpoint yang dilindungi (Bearer Token)."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Login berhasil'
+                  access_token: 2|AbCdEfGhIjKlMnOpQrStUvWxYz123456
+                  token_type: Bearer
+                  user:
+                    id: 1
+                    name: 'PT Berlian'
+                    email: hrd@berlian.com
+                    role: perusahaan
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Login berhasil'
+                  access_token:
+                    type: string
+                    example: 2|AbCdEfGhIjKlMnOpQrStUvWxYz123456
+                  token_type:
+                    type: string
+                    example: Bearer
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      name:
+                        type: string
+                        example: 'PT Berlian'
+                      email:
+                        type: string
+                        example: hrd@berlian.com
+                      role:
+                        type: string
+                        example: perusahaan
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: error
+                  message: 'Login gagal, email atau password salah.'
+                properties:
+                  status:
+                    type: string
+                    example: error
+                  message:
+                    type: string
+                    example: 'Login gagal, email atau password salah.'
+      tags:
+        - Autentikasi
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Email yang terdaftar.'
+                  example: hrd@berlian.com
+                password:
+                  type: string
+                  description: 'Password akun.'
+                  example: password123
+              required:
+                - email
+                - password
+      security: []
+  /api/logout:
+    post:
+      summary: 'Logout User'
+      operationId: logoutUser
+      description: 'Keluar dari sistem dan menghapus token sesi yang sedang aktif.'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Logout berhasil'
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Logout berhasil'
+      tags:
+        - Autentikasi
+  /api/user:
+    get:
+      summary: ''
+      operationId: getApiUser
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+  /api/lamaran:
+    get:
+      summary: 'Lihat Daftar Lamaran'
+      operationId: lihatDaftarLamaran
+      description: "Menampilkan daftar lamaran.\n- **Perusahaan**: Melihat daftar kandidat yang melamar ke lowongan milik perusahaan tersebut.\n- **Freelancer**: Melihat riwayat lamaran yang pernah dikirim."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Daftar kandidat pelamar masuk'
+                  data:
+                    -
+                      id: 1
+                      lamaran_code: LMR20232001
+                      status: pending
+                      freelancer:
+                        id: 2
+                        name: 'Budi Santoso'
+                        email: budi@gmail.com
+                      vacancy:
+                        id: 10
+                        judul: 'Backend Developer'
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Daftar kandidat pelamar masuk'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        lamaran_code: LMR20232001
+                        status: pending
+                        freelancer:
+                          id: 2
+                          name: 'Budi Santoso'
+                          email: budi@gmail.com
+                        vacancy:
+                          id: 10
+                          judul: 'Backend Developer'
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        lamaran_code:
+                          type: string
+                          example: LMR20232001
+                        status:
+                          type: string
+                          example: pending
+                        freelancer:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 2
+                            name:
+                              type: string
+                              example: 'Budi Santoso'
+                            email:
+                              type: string
+                              example: budi@gmail.com
+                        vacancy:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 10
+                            judul:
+                              type: string
+                              example: 'Backend Developer'
+      tags:
+        - 'Manajemen Lamaran'
+    post:
+      summary: 'Kirim Lamaran (Apply)'
+      operationId: kirimLamaranApply
+      description: "Freelancer mengirim lamaran baru ke sebuah lowongan.\nWajib menyertakan file CV (PDF/DOCX, Max 5MB)."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Lamaran berhasil dikirim!'
+                  data:
+                    vacancies_id: 1
+                    freelancer_id: 2
+                    cv_path: cv_uploads/hashname.pdf
+                    lamaran_code: LMR20232001
+                    status: pending
+                    id: 5
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Lamaran berhasil dikirim!'
+                  data:
+                    type: object
+                    properties:
+                      vacancies_id:
+                        type: integer
+                        example: 1
+                      freelancer_id:
+                        type: integer
+                        example: 2
+                      cv_path:
+                        type: string
+                        example: cv_uploads/hashname.pdf
+                      lamaran_code:
+                        type: string
+                        example: LMR20232001
+                      status:
+                        type: string
+                        example: pending
+                      id:
+                        type: integer
+                        example: 5
+        400:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'Anda sudah melamar posisi ini sebelumnya.'
+                properties:
+                  message:
+                    type: string
+                    example: 'Anda sudah melamar posisi ini sebelumnya.'
+      tags:
+        - 'Manajemen Lamaran'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                vacancy_id:
+                  type: integer
+                  description: 'ID dari Lowongan yang ingin dilamar.'
+                  example: 1
+                cv_file:
+                  type: string
+                  format: binary
+                  description: 'File CV pelamar (PDF, DOC, DOCX). Max 5MB.'
+              required:
+                - vacancy_id
+                - cv_file
+  '/api/lamaran/{code}':
+    get:
+      summary: 'Lihat Detail Lamaran'
+      operationId: lihatDetailLamaran
+      description: "Melihat detail satu lamaran spesifik berdasarkan Kode Lamaran.\nHanya bisa diakses oleh **Freelancer pelamar** atau **Perusahaan pemilik lowongan**."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  data:
+                    id: 5
+                    lamaran_code: LMR20232001
+                    status: pending
+                    cv_path: cv_uploads/file.pdf
+                    freelancer:
+                      id: 2
+                      name: Budi
+                    vacancy:
+                      id: 1
+                      judul: 'Web Dev'
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 5
+                      lamaran_code:
+                        type: string
+                        example: LMR20232001
+                      status:
+                        type: string
+                        example: pending
+                      cv_path:
+                        type: string
+                        example: cv_uploads/file.pdf
+                      freelancer:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 2
+                          name:
+                            type: string
+                            example: Budi
+                      vacancy:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          judul:
+                            type: string
+                            example: 'Web Dev'
+      tags:
+        - 'Manajemen Lamaran'
+    parameters:
+      -
+        in: path
+        name: code
+        description: 'Kode unik lamaran.'
+        example: LMR20232001
+        required: true
+        schema:
+          type: string
+  /api/vacancies:
+    get:
+      summary: 'Lihat Daftar Lowongan'
+      operationId: lihatDaftarLowongan
+      description: "Menampilkan daftar lowongan.\n- Jika **Freelancer**: Hanya melihat lowongan yang statusnya 'published'.\n- Jika **Perusahaan**: Melihat semua lowongan milik sendiri (draft, published, closed)."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Daftar lowongan tersedia'
+                  data:
+                    -
+                      id: 1
+                      vacancy_code: VACANCY20231001
+                      judul: 'Senior Laravel Developer'
+                      status: published
+                      perusahaan:
+                        id: 5
+                        name: 'PT Berlian'
+                        email: hrd@berlian.com
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Daftar lowongan tersedia'
+                  data:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        vacancy_code: VACANCY20231001
+                        judul: 'Senior Laravel Developer'
+                        status: published
+                        perusahaan:
+                          id: 5
+                          name: 'PT Berlian'
+                          email: hrd@berlian.com
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        vacancy_code:
+                          type: string
+                          example: VACANCY20231001
+                        judul:
+                          type: string
+                          example: 'Senior Laravel Developer'
+                        status:
+                          type: string
+                          example: published
+                        perusahaan:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 5
+                            name:
+                              type: string
+                              example: 'PT Berlian'
+                            email:
+                              type: string
+                              example: hrd@berlian.com
+      tags:
+        - 'Manajemen Lowongan (Vacancy)'
+    post:
+      summary: 'Buat Lowongan Baru'
+      operationId: buatLowonganBaru
+      description: "Endpoint ini digunakan oleh perusahaan untuk memposting lowongan baru.\nKode lowongan akan digenerate otomatis oleh sistem."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Lowongan berhasil dibuat'
+                  data:
+                    id: 1
+                    vacancy_code: VACANCY20231001
+                    judul: 'Senior Laravel Developer'
+                    status: published
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Lowongan berhasil dibuat'
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      vacancy_code:
+                        type: string
+                        example: VACANCY20231001
+                      judul:
+                        type: string
+                        example: 'Senior Laravel Developer'
+                      status:
+                        type: string
+                        example: published
+      tags:
+        - 'Manajemen Lowongan (Vacancy)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                judul:
+                  type: string
+                  description: 'Judul pekerjaan.'
+                  example: 'Senior Laravel Developer'
+                deskripsi:
+                  type: string
+                  description: 'Penjelasan detail pekerjaan.'
+                  example: 'Mampu membangun REST API.'
+                requirement:
+                  type: string
+                  description: 'Syarat keahlian.'
+                  example: 'PHP 8, MySQL.'
+                status:
+                  type: string
+                  description: 'Status awal lowongan (draft/published).'
+                  example: published
+              required:
+                - judul
+                - deskripsi
+                - requirement
+  '/api/vacancies/{code}':
+    get:
+      summary: 'Lihat Detail Lowongan'
+      operationId: lihatDetailLowongan
+      description: "Mengambil detail satu lowongan berdasarkan kode unik.\nLowongan status 'draft' hanya bisa dilihat oleh pemiliknya."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  data:
+                    id: 1
+                    vacancy_code: VACANCY20231001
+                    judul: 'Senior Laravel Developer'
+                    deskripsi: 'Job deskripsi lengkap...'
+                    requirement: 'PHP, MySQL'
+                    status: published
+                    perusahaan:
+                      id: 5
+                      name: 'PT Berlian'
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      vacancy_code:
+                        type: string
+                        example: VACANCY20231001
+                      judul:
+                        type: string
+                        example: 'Senior Laravel Developer'
+                      deskripsi:
+                        type: string
+                        example: 'Job deskripsi lengkap...'
+                      requirement:
+                        type: string
+                        example: 'PHP, MySQL'
+                      status:
+                        type: string
+                        example: published
+                      perusahaan:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 5
+                          name:
+                            type: string
+                            example: 'PT Berlian'
+      tags:
+        - 'Manajemen Lowongan (Vacancy)'
+    put:
+      summary: 'Update Lowongan'
+      operationId: updateLowongan
+      description: "Mengubah data lowongan yang sudah ada.\n**Syarat:** Hanya bisa dilakukan oleh pemilik lowongan DAN status lowongan masih **'draft'**."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Lowongan berhasil diperbarui'
+                  data:
+                    vacancy_code: VACANCY20231001
+                    judul: 'Senior Backend Developer (Updated)'
+                    status: published
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Lowongan berhasil diperbarui'
+                  data:
+                    type: object
+                    properties:
+                      vacancy_code:
+                        type: string
+                        example: VACANCY20231001
+                      judul:
+                        type: string
+                        example: 'Senior Backend Developer (Updated)'
+                      status:
+                        type: string
+                        example: published
+      tags:
+        - 'Manajemen Lowongan (Vacancy)'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                judul:
+                  type: string
+                  description: 'Judul pekerjaan.'
+                  example: 'Senior Backend Developer (Updated)'
+                deskripsi:
+                  type: string
+                  description: 'Deskripsi pekerjaan.'
+                  example: 'Update deskripsi baru.'
+                requirement:
+                  type: string
+                  description: 'Syarat keahlian.'
+                  example: 'PHP 8.1, AWS.'
+                status:
+                  type: string
+                  description: 'Status lowongan (draft/published).'
+                  example: published
+              required:
+                - judul
+                - deskripsi
+                - requirement
+    delete:
+      summary: 'Hapus Lowongan'
+      operationId: hapusLowongan
+      description: "Menghapus lowongan secara permanen.\n**Syarat:** Hanya bisa dilakukan oleh pemilik lowongan DAN status lowongan masih **'draft'**."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Lowongan berhasil dihapus permanen.'
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Lowongan berhasil dihapus permanen.'
+      tags:
+        - 'Manajemen Lowongan (Vacancy)'
+    parameters:
+      -
+        in: path
+        name: code
+        description: 'Kode unik lowongan.'
+        example: VACANCY20231001
+        required: true
+        schema:
+          type: string
+  '/api/vacancies/close/{code}':
+    post:
+      summary: 'Tutup Lowongan (Close)'
+      operationId: tutupLowonganClose
+      description: "Mengubah status lowongan menjadi 'closed'.\nFreelancer tidak akan bisa melamar pada lowongan yang sudah ditutup."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  status: success
+                  message: 'Lowongan berhasil ditutup. Pelamar tidak bisa mengirim lamaran baru.'
+                  data:
+                    vacancy_code: VACANCY20231001
+                    status: closed
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: 'Lowongan berhasil ditutup. Pelamar tidak bisa mengirim lamaran baru.'
+                  data:
+                    type: object
+                    properties:
+                      vacancy_code:
+                        type: string
+                        example: VACANCY20231001
+                      status:
+                        type: string
+                        example: closed
+      tags:
+        - 'Manajemen Lowongan (Vacancy)'
+    parameters:
+      -
+        in: path
+        name: code
+        description: 'Kode unik lowongan.'
+        example: VACANCY20231001
+        required: true
+        schema:
+          type: string

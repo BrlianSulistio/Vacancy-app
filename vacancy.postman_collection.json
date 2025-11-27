@@ -1,0 +1,563 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/127.0.0.1:8000"
+        }
+    ],
+    "info": {
+        "name": "vacancyApp API Documentation",
+        "_postman_id": "0130e32a-cf2e-4880-80d9-1f5425e4148a",
+        "description": "",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Autentikasi",
+            "description": "\nAPI untuk registrasi, login, dan manajemen sesi pengguna.",
+            "item": [
+                {
+                    "name": "Register User Baru",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/register",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/register"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"PT Berlian Sejahtera\",\"email\":\"hrd@berlian.com\",\"password\":\"password123\",\"role\":\"perusahaan\"}"
+                        },
+                        "description": "Mendaftarkan pengguna baru ke dalam sistem.\nUser wajib memilih role antara **'perusahaan'** atau **'freelancer'**.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Registrasi berhasil\",\n\"data\": {\n\"name\": \"PT Berlian Sejahtera\",\n\"email\": \"hrd@berlian.com\",\n\"updated_at\": \"2023-11-01T10:00:00.000000Z\",\n\"created_at\": \"2023-11-01T10:00:00.000000Z\",\n\"id\": 1\n},\n\"role\": \"perusahaan\",\n\"access_token\": \"1|AbCdEfGhIjKlMnOpQrStUvWxYz123456\",\n\"token_type\": \"Bearer\"\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Login User",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"hrd@berlian.com\",\"password\":\"password123\"}"
+                        },
+                        "description": "Masuk ke sistem menggunakan email dan password untuk mendapatkan **Access Token**.\nToken ini digunakan untuk mengakses endpoint yang dilindungi (Bearer Token).",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Login berhasil\",\n\"access_token\": \"2|AbCdEfGhIjKlMnOpQrStUvWxYz123456\",\n\"token_type\": \"Bearer\",\n\"user\": {\n\"id\": 1,\n\"name\": \"PT Berlian\",\n\"email\": \"hrd@berlian.com\",\n\"role\": \"perusahaan\"\n}\n}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\n\"status\": \"error\",\n\"message\": \"Login gagal, email atau password salah.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Logout User",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/logout",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/logout"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Keluar dari sistem dan menghapus token sesi yang sedang aktif."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Logout berhasil\"\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Endpoints",
+            "description": "",
+            "item": [
+                {
+                    "name": "GET api\/user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Manajemen Lamaran",
+            "description": "\nAPI untuk mengatur proses pelamaran kerja.",
+            "item": [
+                {
+                    "name": "Lihat Daftar Lamaran",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/lamaran",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/lamaran"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Menampilkan daftar lamaran.\n- **Perusahaan**: Melihat daftar kandidat yang melamar ke lowongan milik perusahaan tersebut.\n- **Freelancer**: Melihat riwayat lamaran yang pernah dikirim."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Daftar kandidat pelamar masuk\",\n\"data\": [\n{\n\"id\": 1,\n\"lamaran_code\": \"LMR20232001\",\n\"status\": \"pending\",\n\"freelancer\": {\n\"id\": 2,\n\"name\": \"Budi Santoso\",\n\"email\": \"budi@gmail.com\"\n},\n\"vacancy\": {\n\"id\": 10,\n\"judul\": \"Backend Developer\"\n}\n}\n]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lihat Detail Lamaran",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/lamaran\/:code",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/lamaran\/:code",
+                            "variable": [
+                                {
+                                    "id": "code",
+                                    "key": "code",
+                                    "value": "LMR20232001",
+                                    "description": "Kode unik lamaran."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Melihat detail satu lamaran spesifik berdasarkan Kode Lamaran.\nHanya bisa diakses oleh **Freelancer pelamar** atau **Perusahaan pemilik lowongan**."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"data\": {\n\"id\": 5,\n\"lamaran_code\": \"LMR20232001\",\n\"status\": \"pending\",\n\"cv_path\": \"cv_uploads\/file.pdf\",\n\"freelancer\": { \"id\": 2, \"name\": \"Budi\" },\n\"vacancy\": { \"id\": 1, \"judul\": \"Web Dev\" }\n}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Kirim Lamaran (Apply)",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/lamaran",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/lamaran"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "vacancy_id",
+                                    "value": "1",
+                                    "type": "text",
+                                    "description": "ID dari Lowongan yang ingin dilamar."
+                                },
+                                {
+                                    "key": "cv_file",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": "Freelancer mengirim lamaran baru ke sebuah lowongan.\nWajib menyertakan file CV (PDF\/DOCX, Max 5MB)."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Lamaran berhasil dikirim!\",\n\"data\": {\n\"vacancies_id\": 1,\n\"freelancer_id\": 2,\n\"cv_path\": \"cv_uploads\/hashname.pdf\",\n\"lamaran_code\": \"LMR20232001\",\n\"status\": \"pending\",\n\"id\": 5\n}\n}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 400,
+                            "body": "{\n\"message\": \"Anda sudah melamar posisi ini sebelumnya.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Manajemen Lowongan (Vacancy)",
+            "description": "\nAPI untuk mengatur data lowongan pekerjaan.\nHanya User dengan role 'perusahaan' yang bisa melakukan Create, Update, Delete, dan Close.",
+            "item": [
+                {
+                    "name": "Lihat Daftar Lowongan",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/vacancies",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/vacancies"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Menampilkan daftar lowongan.\n- Jika **Freelancer**: Hanya melihat lowongan yang statusnya 'published'.\n- Jika **Perusahaan**: Melihat semua lowongan milik sendiri (draft, published, closed)."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Daftar lowongan tersedia\",\n\"data\": [\n{\n\"id\": 1,\n\"vacancy_code\": \"VACANCY20231001\",\n\"judul\": \"Senior Laravel Developer\",\n\"status\": \"published\",\n\"perusahaan\": {\n\"id\": 5,\n\"name\": \"PT Berlian\",\n\"email\": \"hrd@berlian.com\"\n}\n}\n]\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Lihat Detail Lowongan",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/vacancies\/:code",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/vacancies\/:code",
+                            "variable": [
+                                {
+                                    "id": "code",
+                                    "key": "code",
+                                    "value": "VACANCY20231001",
+                                    "description": "Kode unik lowongan."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Mengambil detail satu lowongan berdasarkan kode unik.\nLowongan status 'draft' hanya bisa dilihat oleh pemiliknya."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"data\": {\n\"id\": 1,\n\"vacancy_code\": \"VACANCY20231001\",\n\"judul\": \"Senior Laravel Developer\",\n\"deskripsi\": \"Job deskripsi lengkap...\",\n\"requirement\": \"PHP, MySQL\",\n\"status\": \"published\",\n\"perusahaan\": {\n\"id\": 5,\n\"name\": \"PT Berlian\"\n}\n}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Buat Lowongan Baru",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/vacancies",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/vacancies"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"judul\":\"Senior Laravel Developer\",\"deskripsi\":\"Mampu membangun REST API.\",\"requirement\":\"PHP 8, MySQL.\",\"status\":\"published\"}"
+                        },
+                        "description": "Endpoint ini digunakan oleh perusahaan untuk memposting lowongan baru.\nKode lowongan akan digenerate otomatis oleh sistem."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Lowongan berhasil dibuat\",\n\"data\": {\n\"id\": 1,\n\"vacancy_code\": \"VACANCY20231001\",\n\"judul\": \"Senior Laravel Developer\",\n\"status\": \"published\"\n}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update Lowongan",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/vacancies\/:code",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/vacancies\/:code",
+                            "variable": [
+                                {
+                                    "id": "code",
+                                    "key": "code",
+                                    "value": "VACANCY20231001",
+                                    "description": "Kode unik lowongan."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"judul\":\"Senior Backend Developer (Updated)\",\"deskripsi\":\"Update deskripsi baru.\",\"requirement\":\"PHP 8.1, AWS.\",\"status\":\"published\"}"
+                        },
+                        "description": "Mengubah data lowongan yang sudah ada.\n**Syarat:** Hanya bisa dilakukan oleh pemilik lowongan DAN status lowongan masih **'draft'**."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Lowongan berhasil diperbarui\",\n\"data\": {\n\"vacancy_code\": \"VACANCY20231001\",\n\"judul\": \"Senior Backend Developer (Updated)\",\n\"status\": \"published\"\n}\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Hapus Lowongan",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/vacancies\/:code",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/vacancies\/:code",
+                            "variable": [
+                                {
+                                    "id": "code",
+                                    "key": "code",
+                                    "value": "VACANCY20231001",
+                                    "description": "Kode unik lowongan."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Menghapus lowongan secara permanen.\n**Syarat:** Hanya bisa dilakukan oleh pemilik lowongan DAN status lowongan masih **'draft'**."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Lowongan berhasil dihapus permanen.\"\n}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Tutup Lowongan (Close)",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/vacancies\/close\/:code",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/vacancies\/close\/:code",
+                            "variable": [
+                                {
+                                    "id": "code",
+                                    "key": "code",
+                                    "value": "VACANCY20231001",
+                                    "description": "Kode unik lowongan."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Mengubah status lowongan menjadi 'closed'.\nFreelancer tidak akan bisa melamar pada lowongan yang sudah ditutup."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n\"status\": \"success\",\n\"message\": \"Lowongan berhasil ditutup. Pelamar tidak bisa mengirim lamaran baru.\",\n\"data\": {\n\"vacancy_code\": \"VACANCY20231001\",\n\"status\": \"closed\"\n}\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "noauth"
+    }
+}
