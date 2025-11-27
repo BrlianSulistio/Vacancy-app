@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @group Autentikasi
@@ -58,24 +59,34 @@ class AuthController extends Controller
             ], 422);
         }
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        DB::beginTransaction();
+        try {
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+            ]);
 
-        $user->assignRole($request->role);
+            $user->assignRole($request->role);
 
-        $token = $user->createToken('auth_token')->plainTextToken;
+            $token = $user->createToken('auth_token')->plainTextToken;
+            DB::commit();
 
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Registrasi berhasil',
-            'data' => $user,
-            'role' => $request->role,
-            'access_token' => $token,
-            'token_type' => 'Bearer'
-        ], 201);
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Registrasi berhasil',
+                'data' => $user,
+                'role' => $request->role,
+                'access_token' => $token,
+                'token_type' => 'Bearer'
+            ], 201);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Terjadi kesalahan saat registrasi.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
     }
 
     /**

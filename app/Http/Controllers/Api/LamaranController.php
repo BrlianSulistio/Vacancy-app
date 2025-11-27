@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use App\Models\vacancy;
 use App\Models\lamaran;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @group Manajemen Lamaran
@@ -135,8 +136,9 @@ class LamaranController extends Controller
         if ($existingLamaran) {
             return response()->json(['message' => 'Anda sudah melamar posisi ini sebelumnya.'], 400);
         }
-
+        DB::beginTransaction();
         try {
+            DB::commit();
             if ($request->hasFile('cv_file')) {
                 $path = $request->file('cv_file')->store('cv_uploads', 'public');
             }
@@ -155,6 +157,7 @@ class LamaranController extends Controller
             ], 201);
 
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json(['message' => 'Gagal mengirim lamaran: ' . $e->getMessage()], 500);
         }
     }

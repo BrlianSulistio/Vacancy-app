@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\vacancy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 /**
@@ -135,6 +136,7 @@ class VacancyController extends Controller
      */
     public function update(Request $request, $code)
     {
+
         $vacancy = vacancy::where('vacancy_code', $code)->first();
 
         if (!$vacancy) {
@@ -163,6 +165,7 @@ class VacancyController extends Controller
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
         }
+        DB::beginTransaction();
 
         try {
             $vacancy->update([
@@ -171,7 +174,7 @@ class VacancyController extends Controller
                 'requirement' => $request->requirement,
                 'status' => $request->status ?? 'draft',
             ]);
-
+            DB::commit();
             return response()->json([
                 'status' => 'success',
                 'message' => 'Lowongan berhasil diperbarui',
@@ -179,6 +182,7 @@ class VacancyController extends Controller
             ]);
 
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json(['message' => 'Error: ' . $e->getMessage()], 500);
         }
     }
@@ -219,8 +223,9 @@ class VacancyController extends Controller
         }
         $user = Auth::user();
         $code = $this->generate_vacancy_code($user->id);
-
+        DB::beginTransaction();
         try {
+            DB::commit();
             $user = Auth::user();
             $vacancy = vacancy::create([
                 'perusahaan_id' => $user->id,
@@ -238,6 +243,7 @@ class VacancyController extends Controller
             ], 201);
 
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json(['message' => 'Error: ' . $e->getMessage()], 500);
         }
     }
@@ -314,7 +320,9 @@ class VacancyController extends Controller
         if ($vacancy->status === 'closed') {
             return response()->json(['message' => 'Lowongan ini sudah ditutup sebelumnya.'], 400);
         }
+        DB::beginTransaction();
         try {
+            DB::commit();
             $vacancy->update(['status' => 'closed']);
             return response()->json([
                 'status' => 'success',
@@ -323,6 +331,7 @@ class VacancyController extends Controller
             ]);
 
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json(['message' => 'Error: ' . $e->getMessage()], 500);
         }
     }
